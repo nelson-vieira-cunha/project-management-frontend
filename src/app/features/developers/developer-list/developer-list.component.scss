@@ -1,0 +1,45 @@
+.container {
+  border-radius: 16px;
+  padding: 24px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.header h2 {
+  margin: 0;
+}
+
+.header span {
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.filters {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.table-wrapper {
+  overflow: auto;
+}
+
+table {
+  width: 100%;
+}
+
+mat-progress-bar {
+  margin-bottom: 4px;
+  border-radius: 4px;
+}
+
+small {
+  font-size: 11px;
+  color: #6b7280;
+}

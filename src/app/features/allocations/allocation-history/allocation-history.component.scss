@@ -1,0 +1,24 @@
+.page-card {
+  padding: 24px;
+  border-radius: 12px;
+}
+
+.header {
+  margin-bottom: 20px;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 20px;
+  align-items: center;
+}
+
+.conflict-icon {
+  color: #dc2626;
+}
+
+.ok-icon {
+  color: #16a34a;
+}

@@ -1,0 +1,29 @@
+.form-card {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 16px;
+  border-radius: 12px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.full-width {
+  grid-column: span 2;
+}
+
+.availability-section {
+  grid-column: span 2;
+}
+
+mat-chip-set {
+  grid-column: span 2;
+}
+
+mat-card-title {
+  font-weight: 600;
+  margin-bottom: 20px;
+}

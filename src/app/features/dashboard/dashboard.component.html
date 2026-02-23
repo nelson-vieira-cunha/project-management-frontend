@@ -1,0 +1,90 @@
+<div class="dashboard-container">
+
+  <h1 class="page-title">Dashboard</h1>
+  <p class="subtitle">
+    Visão geral da alocação de recursos e status dos projetos
+  </p>
+
+  <!-- MÉTRICAS PRINCIPAIS -->
+  <div class="metrics-grid">
+
+    <mat-card class="metric-card">
+      <div class="metric-header">
+        <mat-icon>folder</mat-icon>
+        <span>Projetos</span>
+      </div>
+      <h2>{{ totalProjetos() }}</h2>
+      <mat-chip color="primary" selected>
+        {{ projetosAtivos() }} ativos
+      </mat-chip>
+    </mat-card>
+
+    <mat-card class="metric-card">
+      <div class="metric-header">
+        <mat-icon>groups</mat-icon>
+        <span>Desenvolvedores</span>
+      </div>
+      <h2>{{ totalDevs() }}</h2>
+      <mat-chip color="accent" selected>
+        {{ devsDisponiveis() }} disponíveis
+      </mat-chip>
+    </mat-card>
+
+    <mat-card class="metric-card warning">
+      <div class="metric-header">
+        <mat-icon>warning</mat-icon>
+        <span>Sobrecarregados</span>
+      </div>
+      <h2>{{ devsSobrecarregados() }}</h2>
+      <mat-chip color="warn" selected>
+        Atenção necessária
+      </mat-chip>
+    </mat-card>
+
+    <mat-card class="metric-card">
+      <div class="metric-header">
+        <mat-icon>assignment</mat-icon>
+        <span>Alocações Ativas</span>
+      </div>
+      <h2>{{ alocacoesAtivas() }}</h2>
+      <mat-chip selected>
+        Em andamento
+      </mat-chip>
+    </mat-card>
+
+  </div>
+
+  <!-- INDICADORES -->
+  <div class="secondary-grid">
+
+    <mat-card class="status-card">
+      <h3>Disponibilidade Geral</h3>
+      <div class="availability">
+        <span class="percent">
+          {{ percentualDisponibilidade() }}%
+        </span>
+        <p>dos desenvolvedores estão disponíveis</p>
+      </div>
+    </mat-card>
+
+    <mat-card class="alerts-card">
+      <h3>Alertas Recentes</h3>
+      <mat-list>
+        <mat-list-item>
+          <mat-icon matListItemIcon color="warn">error</mat-icon>
+          <span matListItemTitle>
+            2 desenvolvedores com conflito de alocação
+          </span>
+        </mat-list-item>
+        <mat-list-item>
+          <mat-icon matListItemIcon color="primary">info</mat-icon>
+          <span matListItemTitle>
+            Projeto "Portal Cliente" próximo do prazo final
+          </span>
+        </mat-list-item>
+      </mat-list>
+    </mat-card>
+
+  </div>
+
+</div>

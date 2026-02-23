@@ -1,0 +1,89 @@
+<mat-sidenav-container class="layout-container">
+
+  <!-- Sidebar -->
+  <mat-sidenav
+    mode="side"
+    [opened]="isExpanded"
+    class="sidenav"
+  >
+
+    <!-- Branding -->
+    <div class="brand">
+      <div class="brand-icon">AM</div>
+      <div class="brand-text" *ngIf="isExpanded">
+        <span class="title">AllocManager</span>
+        <span class="subtitle">Resource Allocation</span>
+      </div>
+    </div>
+
+    <mat-divider></mat-divider>
+
+    <!-- Navegação -->
+    <mat-nav-list>
+
+      <a mat-list-item
+         routerLink="/dashboard"
+         routerLinkActive="active-link">
+        <mat-icon>dashboard</mat-icon>
+        <span *ngIf="isExpanded">Dashboard</span>
+      </a>
+
+        <a mat-list-item
+         routerLink="/developers"
+         routerLinkActive="active-link">
+        <mat-icon>groups</mat-icon>
+        <span *ngIf="isExpanded">Developers</span>
+      </a>
+
+       <a mat-list-item
+         routerLink="/projects"
+         routerLinkActive="active-link">
+        <mat-icon>groups</mat-icon>
+        <span *ngIf="isExpanded">Projects</span>
+      </a>
+
+       <a mat-list-item
+         routerLink="/allocations"
+         routerLinkActive="active-link">
+        <mat-icon>groups</mat-icon>
+        <span *ngIf="isExpanded">Allocations</span>
+      </a>
+
+
+    </mat-nav-list>
+
+  </mat-sidenav>
+
+  <!-- Conteúdo -->
+  <mat-sidenav-content>
+
+    <!-- Toolbar -->
+    <mat-toolbar class="toolbar">
+
+      <button mat-icon-button (click)="toggleMenu()">
+        <mat-icon>menu</mat-icon>
+      </button>
+
+      <span class="page-title">
+        AllocManager
+      </span>
+
+      <span class="spacer"></span>
+
+      <button mat-icon-button>
+        <mat-icon>notifications</mat-icon>
+      </button>
+
+      <button mat-icon-button>
+        <mat-icon>account_circle</mat-icon>
+      </button>
+
+    </mat-toolbar>
+
+    <div class="content">
+      <router-outlet></router-outlet>
+    </div>
+
+  </mat-sidenav-content>
+
+</mat-sidenav-container>

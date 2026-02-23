@@ -1,0 +1,76 @@
+<div class="page-container">
+
+  <div class="header">
+    <h2>Alocações</h2>
+    <a routerLink="/allocations/new" class="btn-primary">
+      + Nova Alocação
+    </a>
+  </div>
+
+  <div class="filter-container">
+    <input
+      type="text"
+      [(ngModel)]="search"
+      placeholder="Buscar por developer ou projeto..."
+    />
+  </div>
+
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>Developer</th>
+          <th>Projeto</th>
+          <th>Período</th>
+          <th>%</th>
+          <th>Status</th>
+          <th class="actions-column">Ações</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let allocation of filteredAllocations">
+          <td>{{ allocation.developer }}</td>
+          <td>{{ allocation.project }}</td>
+          <td>
+            {{ allocation.startDate }} - {{ allocation.endDate }}
+          </td>
+          <td>
+            <span class="percent-badge">
+              {{ allocation.percent }}%
+            </span>
+          </td>
+          <td>
+            <span
+              class="status-badge"
+              [ngClass]="allocation.status.toLowerCase()"
+            >
+              {{ getStatusLabel(allocation.status) }}
+            </span>
+          </td>
+          <td class="actions-column">
+            <a
+              [routerLink]="['/allocations', allocation.id, 'edit']"
+              class="action-link"
+            >
+              Editar
+            </a>
+            <a
+              routerLink="/allocations/history"
+              class="action-link secondary"
+            >
+              Histórico
+            </a>
+          </td>
+        </tr>
+
+        <tr *ngIf="filteredAllocations.length === 0">
+          <td colspan="6" class="empty-state">
+            Nenhuma alocação encontrada.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>

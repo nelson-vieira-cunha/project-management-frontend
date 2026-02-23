@@ -1,0 +1,119 @@
+<mat-card class="container">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div>
+      <h2>Desenvolvedores</h2>
+      <span>Gerencie disponibilidade e alocações</span>
+    </div>
+
+    <button mat-raised-button color="primary" (click)="novo()">
+      <mat-icon>add</mat-icon>
+      Novo Desenvolvedor
+    </button>
+  </div>
+
+  <!-- FILTROS -->
+  <form [formGroup]="filterForm" class="filters">
+
+    <mat-form-field appearance="outline">
+      <mat-label>Nome</mat-label>
+      <input matInput formControlName="nome">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Senioridade</mat-label>
+      <mat-select formControlName="senioridade">
+        <mat-option value="">Todas</mat-option>
+        <mat-option value="JUNIOR">Junior</mat-option>
+        <mat-option value="PLENO">Pleno</mat-option>
+        <mat-option value="SENIOR">Senior</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <button mat-stroked-button color="primary"
+            type="button"
+            (click)="aplicarFiltro()">
+      Filtrar
+    </button>
+
+  </form>
+
+  <!-- TABELA -->
+  <div class="table-wrapper">
+
+    <table mat-table [dataSource]="data" matSort>
+
+      <!-- Nome -->
+      <ng-container matColumnDef="nome">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Nome</th>
+        <td mat-cell *matCellDef="let d">{{ d.nome }}</td>
+      </ng-container>
+
+      <!-- Email -->
+      <ng-container matColumnDef="email">
+        <th mat-header-cell *matHeaderCellDef>Email</th>
+        <td mat-cell *matCellDef="let d">{{ d.email }}</td>
+      </ng-container>
+
+      <!-- Senioridade -->
+      <ng-container matColumnDef="senioridade">
+        <th mat-header-cell *matHeaderCellDef>Senioridade</th>
+        <td mat-cell *matCellDef="let d">
+          <mat-chip>{{ d.senioridade }}</mat-chip>
+        </td>
+      </ng-container>
+
+      <!-- Disponibilidade -->
+      <ng-container matColumnDef="disponibilidade">
+        <th mat-header-cell *matHeaderCellDef>Disponibilidade</th>
+        <td mat-cell *matCellDef="let d">
+          <mat-progress-bar
+            mode="determinate"
+            [value]="getDisponibilidade(d.percentualAlocado)">
+          </mat-progress-bar>
+          <small>
+            {{ getDisponibilidade(d.percentualAlocado) }}% livre
+          </small>
+        </td>
+      </ng-container>
+
+      <!-- Status -->
+      <ng-container matColumnDef="status">
+        <th mat-header-cell *matHeaderCellDef>Status</th>
+        <td mat-cell *matCellDef="let d">
+          <mat-chip [color]="getStatusColor(d.status)" selected>
+            {{ d.status }}
+          </mat-chip>
+        </td>
+      </ng-container>
+
+      <!-- Ações -->
+      <ng-container matColumnDef="acoes">
+        <th mat-header-cell *matHeaderCellDef>Ações</th>
+        <td mat-cell *matCellDef="let d">
+          <button mat-icon-button color="primary"
+                  (click)="editar(d.id)">
+            <mat-icon>edit</mat-icon>
+          </button>
+
+          <button mat-icon-button color="warn">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="columns"></tr>
+      <tr mat-row *matRowDef="let row; columns: columns;"></tr>
+
+    </table>
+
+    <mat-paginator
+      [length]="100"
+      [pageSize]="10"
+      [pageSizeOptions]="[5,10,20]">
+    </mat-paginator>
+
+  </div>
+
+</mat-card>

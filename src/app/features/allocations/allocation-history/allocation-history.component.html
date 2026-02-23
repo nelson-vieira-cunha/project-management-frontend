@@ -1,0 +1,76 @@
+
+<mat-card class="page-card">
+
+  <div class="header">
+    <h2>Histórico de Alocações</h2>
+  </div>
+
+  <!-- Filtros -->
+  <form [formGroup]="filterForm" class="filters">
+
+    <mat-form-field appearance="outline">
+      <mat-label>Buscar</mat-label>
+      <input matInput (keyup)="applyTextFilter($event)" placeholder="Developer ou Projeto">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Desenvolvedor</mat-label>
+      <input matInput formControlName="developer">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Projeto</mat-label>
+      <input matInput formControlName="project">
+    </mat-form-field>
+
+    <button mat-raised-button color="primary" type="button" (click)="applyAdvancedFilter()">
+      Filtrar
+    </button>
+
+  </form>
+
+  <!-- Tabela -->
+  <table mat-table [dataSource]="dataSource" matSort class="mat-elevation-z1">
+
+    <ng-container matColumnDef="developer">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>Desenvolvedor</th>
+      <td mat-cell *matCellDef="let element">{{ element.developer }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="project">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>Projeto</th>
+      <td mat-cell *matCellDef="let element">{{ element.project }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="period">
+      <th mat-header-cell *matHeaderCellDef>Período</th>
+      <td mat-cell *matCellDef="let element">
+        {{ element.startDate }} → {{ element.endDate }}
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="percentage">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>%</th>
+      <td mat-cell *matCellDef="let element">
+        {{ element.percentage }}%
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="conflict">
+      <th mat-header-cell *matHeaderCellDef>Conflito</th>
+      <td mat-cell *matCellDef="let element">
+        <mat-icon
+          [ngClass]="element.conflict ? 'conflict-icon' : 'ok-icon'">
+          {{ element.conflict ? 'warning' : 'check_circle' }}
+        </mat-icon>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+  </table>
+
+  <mat-paginator [pageSize]="5"></mat-paginator>
+
+</mat-card>
