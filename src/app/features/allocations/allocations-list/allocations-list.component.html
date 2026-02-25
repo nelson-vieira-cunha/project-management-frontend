@@ -30,24 +30,24 @@
 
       <tbody>
         <tr *ngFor="let allocation of filteredAllocations">
-          <td>{{ allocation.developer }}</td>
-          <td>{{ allocation.project }}</td>
+          <td>{{ allocation.developerId }}</td>
+          <td>{{ allocation.projectId }}</td>
           <td>
             {{ allocation.startDate }} - {{ allocation.endDate }}
           </td>
           <td>
             <span class="percent-badge">
-              {{ allocation.percent }}%
+              {{ allocation.allocationPercent }}%
             </span>
           </td>
-          <td>
+        <!---  <td>
             <span
               class="status-badge"
-              [ngClass]="allocation.status.toLowerCase()"
+              [ngClass]="allocation?.notes?.toLowerCase()"
             >
               {{ getStatusLabel(allocation.status) }}
             </span>
-          </td>
+          </td>-->
           <td class="actions-column">
             <a
               [routerLink]="['/allocations', allocation.id, 'edit']"

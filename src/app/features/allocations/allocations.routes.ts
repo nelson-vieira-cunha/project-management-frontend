@@ -5,7 +5,7 @@ export const allocationsRoutes: Routes = [
     path: '',
     loadComponent: () =>
       import('./allocations-list/allocations-list.component')
-        .then(m => m.AllocationsListComponent)
+        .then(m => m.AllocationListComponent)
   },
   {
     path: 'new',

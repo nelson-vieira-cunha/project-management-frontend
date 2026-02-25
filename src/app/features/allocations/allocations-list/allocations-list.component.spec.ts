@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { AllocationsListComponent } from './allocations-list.component';
+import { AllocationListComponent } from './allocations-list.component';
 
 describe('AllocationsListComponent', () => {
-  let component: AllocationsListComponent;
-  let fixture: ComponentFixture<AllocationsListComponent>;
+  let component: AllocationListComponent;
+  let fixture: ComponentFixture<AllocationListComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [AllocationsListComponent]
+      imports: [AllocationListComponent]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(AllocationsListComponent);
+    fixture = TestBed.createComponent(AllocationListComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

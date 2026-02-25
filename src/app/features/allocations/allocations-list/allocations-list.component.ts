@@ -1,17 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
+import { Allocation, AllocationsService } from '../services/allocations.service';
 import { FormsModule } from '@angular/forms';
 
-interface Allocation {
-  id: number;
-  developer: string;
-  project: string;
-  startDate: string;
-  endDate: string;
-  percent: number;
-  status: 'ACTIVE' | 'FINISHED' | 'OVERALLOCATED';
-}
+
 
 @Component({
   selector: 'app-allocation-list',
@@ -20,41 +13,47 @@ interface Allocation {
   templateUrl: './allocations-list.component.html',
   styleUrls: ['./allocations-list.component.scss']
 })
-export class AllocationsListComponent implements OnInit {
+export class AllocationListComponent implements OnInit {
 
   search = '';
-
   allocations: Allocation[] = [];
+  loading = false;
+  errorMessage = '';
+
+  constructor(private service: AllocationsService) {}
 
   ngOnInit(): void {
-    // 🔁 Mock temporário — substituir por service
-    this.allocations = [
-      {
-        id: 1,
-        developer: 'Nelson Lima',
-        project: 'AllocManager Core',
-        startDate: '01/02/2026',
-        endDate: '28/02/2026',
-        percent: 50,
-        status: 'ACTIVE'
+    this.loadAllocations();
+  }
+
+  loadAllocations(): void {
+    this.loading = true;
+    this.service.getAll().subscribe({
+      next: (data) => {
+        this.allocations = data;
+        this.loading = false;
       },
-      {
-        id: 2,
-        developer: 'Ana Silva',
-        project: 'Dashboard UX',
-        startDate: '01/01/2026',
-        endDate: '31/01/2026',
-        percent: 120,
-        status: 'OVERALLOCATED'
+      error: () => {
+        this.errorMessage = 'Erro ao carregar alocações.';
+        this.loading = false;
       }
-    ];
+    });
   }
 
   get filteredAllocations(): Allocation[] {
     return this.allocations.filter(a =>
-      a.developer.toLowerCase().includes(this.search.toLowerCase()) ||
-      a.project.toLowerCase().includes(this.search.toLowerCase())
+      (a.developerId?.toString().includes(this.search)) ||
+      (a.projectId?.toString().includes(this.search))
     );
+  }
+
+  getStatus(allocation: Allocation): string {
+    const today = new Date();
+    const end = new Date(allocation.endDate);
+
+    if (allocation.allocationPercent > 100) return 'OVERALLOCATED';
+    if (end < today) return 'FINISHED';
+    return 'ACTIVE';
   }
 
   getStatusLabel(status: string): string {

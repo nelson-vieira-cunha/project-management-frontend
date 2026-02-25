@@ -12,6 +12,8 @@ import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { MatChipsModule } from '@angular/material/chips';
 import { MatIconModule } from '@angular/material/icon';
 import { MatSliderModule } from '@angular/material/slider';
+import { DevelopersService } from '../service/developers.service';
+import { Developer } from '../model/developer.model';
 
 @Component({
   selector: 'app-developer-form',
@@ -33,6 +35,10 @@ import { MatSliderModule } from '@angular/material/slider';
   styleUrls: ['./developer-form.component.scss']
 })
 export class DeveloperFormComponent {
+
+   constructor(
+    private service: DevelopersService,
+  ) {}
 
   private fb = inject(FormBuilder);
   private router = inject(Router);
@@ -60,22 +66,13 @@ export class DeveloperFormComponent {
   }
 
   save() {
-    if (this.form.invalid) {
-      this.form.markAllAsTouched();
-      return;
-    }
+    if (this.form.invalid) return;
 
-    const payload = {
-      ...this.form.value,
-      skills: this.skills
-    };
-
-    console.log('Developer payload:', payload);
-
-    // futura integração com backend
-    this.router.navigate(['/developers']);
+    this.service.create(this.form.value as Developer)
+      .subscribe(() => {
+        this.router.navigate(['/developers']);
+      });
   }
-
   cancel() {
     this.router.navigate(['/developers']);
   }

@@ -14,6 +14,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatCardModule } from '@angular/material/card';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatChipsModule } from '@angular/material/chips';
+import { DevelopersService } from '../service/developers.service';
 
 interface Developer {
   id: number;
@@ -45,7 +46,11 @@ interface Developer {
     MatChipsModule
   ]
 })
+
+
 export class DeveloperListComponent implements OnInit {
+
+  constructor(private service: DevelopersService) {}
 
   private fb = inject(FormBuilder);
   private router = inject(Router);
@@ -67,26 +72,25 @@ export class DeveloperListComponent implements OnInit {
     senioridade: ['']
   });
 
-  data: Developer[] = [
-    {
-      id: 1,
-      nome: 'Ana Silva',
-      email: 'ana@email.com',
-      senioridade: 'SENIOR',
-      percentualAlocado: 40,
-      status: 'DISPONIVEL'
-    },
-    {
-      id: 2,
-      nome: 'Carlos Souza',
-      email: 'carlos@email.com',
-      senioridade: 'PLENO',
-      percentualAlocado: 80,
-      status: 'ALOCADO'
-    }
-  ];
+  data: any;
 
-  ngOnInit(): void {}
+  ngOnInit(): void {
+    this.loadDevelopers();
+  }
+
+  loadDevelopers() {
+    //this.loading = true;
+    this.service.findAll().subscribe({
+      next: data => {
+        this.data = data;
+        //this.loading = false;
+      },
+      error: err => {
+        console.error(err);
+        //this.loading = false;
+      }
+    });
+  }
 
   aplicarFiltro() {
     console.log(this.filterForm.value);
