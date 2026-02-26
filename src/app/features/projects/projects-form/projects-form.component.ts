@@ -42,8 +42,8 @@ export class ProjectFormComponent implements OnInit {
 
   form = this.fb.group({
     name: ['', [Validators.required, Validators.minLength(3)]],
-    client: ['', Validators.required],
     description: [''],
+    developer: [''],
     status: ['PLANNING', Validators.required],
    startDate: this.fb.control<Date | null>(null, {
     validators: [Validators.required]

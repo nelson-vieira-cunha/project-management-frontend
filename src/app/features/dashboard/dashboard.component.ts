@@ -24,7 +24,7 @@ import { Project } from '../projects/model/projects.model';
   templateUrl: './dashboard.component.html',
   styleUrls: ['./dashboard.component.scss']
 })
-export class DashboardComponent implements OnInit, OnChanges {
+export class DashboardComponent implements OnInit {
 
   totalDevs !: number;
   alocacoesAtivas !: number;
@@ -79,12 +79,9 @@ export class DashboardComponent implements OnInit, OnChanges {
     })
   }
 
-  ngOnChanges () {
-   this.percentualDisponibilidade();
-  }
 
    percentualDisponibilidade() {
-    return Math.round((this.devsDisponiveis / this.totalDevs) * 100)
+    return Math.round((this.devsDisponiveis / this.totalDevs) * 100) || 0;
 
   }
 
