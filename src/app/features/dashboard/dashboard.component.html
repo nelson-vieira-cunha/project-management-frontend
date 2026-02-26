@@ -13,9 +13,9 @@
         <mat-icon>folder</mat-icon>
         <span>Projetos</span>
       </div>
-      <h2>{{ totalProjetos() }}</h2>
+      <h2>{{ totalProjetos }}</h2>
       <mat-chip color="primary" selected>
-        {{ projetosAtivos() }} ativos
+        {{ projetosAtivos.length }} ativos
       </mat-chip>
     </mat-card>
 
@@ -24,9 +24,9 @@
         <mat-icon>groups</mat-icon>
         <span>Desenvolvedores</span>
       </div>
-      <h2>{{ totalDevs() }}</h2>
+      <h2>{{ totalDevs }}</h2>
       <mat-chip color="accent" selected>
-        {{ devsDisponiveis() }} disponíveis
+        {{ devsDisponiveis }} disponíveis
       </mat-chip>
     </mat-card>
 
@@ -35,7 +35,7 @@
         <mat-icon>warning</mat-icon>
         <span>Sobrecarregados</span>
       </div>
-      <h2>{{ devsSobrecarregados() }}</h2>
+      <h2>{{ devsSobrecarregados }}</h2>
       <mat-chip color="warn" selected>
         Atenção necessária
       </mat-chip>
@@ -46,9 +46,9 @@
         <mat-icon>assignment</mat-icon>
         <span>Alocações Ativas</span>
       </div>
-      <h2>{{ alocacoesAtivas() }}</h2>
+      <h2>{{ alocacoesAtivas }}</h2>
       <mat-chip selected>
-        Em andamento
+       {{ alocacoesAtivas }}  Em andamento
       </mat-chip>
     </mat-card>
 
@@ -67,7 +67,7 @@
       </div>
     </mat-card>
 
-    <mat-card class="alerts-card">
+    <!--<mat-card class="alerts-card">
       <h3>Alertas Recentes</h3>
       <mat-list>
         <mat-list-item>
@@ -83,7 +83,7 @@
           </span>
         </mat-list-item>
       </mat-list>
-    </mat-card>
+    </mat-card>-->
 
   </div>
 

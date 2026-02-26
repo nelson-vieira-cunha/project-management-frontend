@@ -50,7 +50,7 @@ interface Developer {
 
 export class DeveloperListComponent implements OnInit {
 
-  constructor(private service: DevelopersService) {}
+  constructor(private service: DevelopersService) { }
 
   private fb = inject(FormBuilder);
   private router = inject(Router);
@@ -92,9 +92,23 @@ export class DeveloperListComponent implements OnInit {
     });
   }
 
-  aplicarFiltro() {
-    console.log(this.filterForm.value);
-  }
+aplicarFiltro() {
+  const { nome, senioridade } = this.filterForm.value;
+
+  this.data = this.data.filter((dev: { name: string; seniority: string; }) => {
+
+    const matchNome = nome
+      ? dev.name.toLowerCase().includes(nome.toLowerCase())
+      : true;
+
+    const matchSenioridade = senioridade
+      ? dev.seniority === senioridade
+      : true;
+
+
+    return matchNome && matchSenioridade;
+  });
+}
 
   novo() {
     this.router.navigate(['/developers/new']);

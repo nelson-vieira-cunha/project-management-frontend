@@ -11,15 +11,9 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatSelectModule } from '@angular/material/select';
 import { MatCardModule } from '@angular/material/card';
 import { HttpClient } from '@angular/common/http';
+import { Project } from '../model/projects.model';
 
-export interface Project {
-  id: number;
-  name: string;
-  client: string;
-  status: 'PLANNING' | 'ACTIVE' | 'ON_HOLD' | 'COMPLETED';
-  startDate: string;
-  endDate?: string;
-}
+
 
 @Component({
   selector: 'app-projects-list',
@@ -44,7 +38,7 @@ export class ProjectsListComponent implements AfterViewInit {
 
   displayedColumns: string[] = [
     'name',
-    'client',
+    'developer',
     'status',
     'startDate',
     'actions'
@@ -61,7 +55,7 @@ export class ProjectsListComponent implements AfterViewInit {
   @ViewChild(MatPaginator) paginator!: MatPaginator;
   @ViewChild(MatSort) sort!: MatSort;
 
- 
+
   constructor(
     private router: Router,
     private http: HttpClient
@@ -92,7 +86,6 @@ export class ProjectsListComponent implements AfterViewInit {
       const lower = filter.trim().toLowerCase();
       return (
         data.name.toLowerCase().includes(lower) ||
-        data.client.toLowerCase().includes(lower) ||
         data.status.toLowerCase().includes(lower)
       );
     };

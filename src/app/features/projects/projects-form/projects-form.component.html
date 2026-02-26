@@ -17,12 +17,11 @@
         </mat-error>
       </mat-form-field>
 
-      <!-- Cliente -->
-      <mat-form-field appearance="outline">
-        <mat-label>Cliente</mat-label>
-        <input matInput formControlName="client" />
-        <mat-error *ngIf="form.get('client')?.invalid">
-          Cliente é obrigatório
+            <mat-form-field appearance="outline">
+        <mat-label>Desenvolvedor</mat-label>
+        <input matInput formControlName="developer" />
+        <mat-error *ngIf="form.get('developer')?.invalid">
+          Desenvolvedor é obrigatório (mínimo 3 caracteres)
         </mat-error>
       </mat-form-field>
 

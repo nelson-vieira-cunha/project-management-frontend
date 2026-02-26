@@ -52,21 +52,7 @@ export class ProjectFormComponent implements OnInit {
   });
 
   ngOnInit(): void {
-    this.projectId = Number(this.route.snapshot.paramMap.get('id'));
 
-    if (this.projectId) {
-      // 🔥 Aqui futuramente buscar do backend
-      console.log('Modo edição para ID:', this.projectId);
-
-      // Mock para edição
-      this.form.patchValue({
-        name: 'Projeto Exemplo',
-        client: 'Cliente XP',
-        status: 'ACTIVE',
-        startDate: new Date('2025-01-01'),
-        endDate: new Date('2025-06-01')
-      });
-    }
   }
 
  save(): void {
