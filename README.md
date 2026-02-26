@@ -1,59 +1,155 @@
-# ProjectManagementFrontend
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.3.
 
-## Development server
+Sistema de Gestão de Projetos e Alocação de Desenvolvedores
 
-To start a local development server, run:
+📌 Descrição
 
-```bash
+Aplicação frontend desenvolvida para gerenciamento de projetos e alocação de desenvolvedores.
+Permite:
+
+Cadastro de projetos
+
+Edição e exclusão
+
+Listagem com filtros
+
+Associação de desenvolvedores
+
+Controle de status e senioridade
+
+A aplicação consome uma API REST desenvolvida em Spring Boot.
+
+🚀 Tecnologias Utilizadas
+
+Angular
+
+TypeScript
+
+Reactive Forms
+
+RxJS
+
+Angular Router
+
+HTTP Client
+
+HTML5 + CSS3
+
+🏗️ Arquitetura
+
+Arquitetura baseada em:
+
+Componentes
+
+Serviços (Service Layer)
+
+Modelos (Interfaces/DTOs)
+
+Integração REST
+
+Separação clara entre:
+
+components/
+services/
+models/
+📂 Estrutura de Pastas
+src/
+ └── app/
+      ├── components/
+      │     ├── projects-list/
+      │     ├── projects-form/
+      │
+      ├── services/
+      │     ├── project.service.ts
+      │
+      ├── models/
+      │     ├── project.model.ts
+      │     ├── developer.model.ts
+      │
+      ├── app-routing.module.ts
+      └── app.component.ts
+🔌 Integração com Backend
+
+A aplicação consome endpoints REST:
+
+GET    /api/projects
+GET    /api/projects/{id}
+POST   /api/projects
+PUT    /api/projects/{id}
+DELETE /api/projects/{id}
+
+URL base configurada no service:
+
+private apiUrl = 'http://localhost:8080/api/projects';
+🛠️ Como Executar
+1️⃣ Instalar dependências
+npm install
+2️⃣ Executar servidor de desenvolvimento
 ng serve
-```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Aplicação disponível em:
 
-## Code scaffolding
+http://localhost:4200
+⚙️ Configuração de Ambiente
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Certifique-se de que:
 
-```bash
-ng generate component component-name
-```
+O backend esteja rodando em http://localhost:8080
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+O CORS esteja habilitado no backend
 
-```bash
-ng generate --help
-```
+📋 Funcionalidades Implementadas
 
-## Building
+Listagem de projetos
 
-To build the project run:
+Filtro por nome
 
-```bash
-ng build
-```
+Filtro por senioridade
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Criação de projeto
 
-## Running unit tests
+Edição de projeto
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+Exclusão de projeto
 
-```bash
-ng test
-```
+Validação de formulário com Reactive Forms
 
-## Running end-to-end tests
+Tratamento de erros HTTP
 
-For end-to-end (e2e) testing, run:
+🧠 Padrões Adotados
 
-```bash
-ng e2e
-```
+Separação de responsabilidades
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+Services para comunicação HTTP
 
-## Additional Resources
+Tipagem forte com interfaces
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Programação reativa com RxJS
+
+Organização modular
+
+🔒 Tratamento de Erros
+
+Tratamento de:
+
+Erros 400 (validação)
+
+Erros 404 (não encontrado)
+
+Erros 500 (servidor)
+
+Exibição de mensagens amigáveis ao usuário.
+
+📈 Melhorias Futuras
+
+Autenticação com JWT
+
+Guards de rota
+
+Interceptors HTTP
+
+Paginação server-side
+
+Lazy loading de módulos
+
+Deploy em nuvem (ex: Amazon Web Services)
