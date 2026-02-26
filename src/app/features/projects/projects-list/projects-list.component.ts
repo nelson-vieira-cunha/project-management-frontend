@@ -10,6 +10,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatSelectModule } from '@angular/material/select';
 import { MatCardModule } from '@angular/material/card';
+import { HttpClient } from '@angular/common/http';
 
 export interface Project {
   id: number;
@@ -49,21 +50,10 @@ export class ProjectsListComponent implements AfterViewInit {
     'actions'
   ];
 
+  private api = 'http://localhost:8080/api/projects';
+
+
   dataSource = new MatTableDataSource<Project>([
-    {
-      id: 1,
-      name: 'AllocManager Core',
-      client: 'Internal',
-      status: 'ACTIVE',
-      startDate: '2025-01-10'
-    },
-    {
-      id: 2,
-      name: 'Portal Financeiro',
-      client: 'Banco XP',
-      status: 'PLANNING',
-      startDate: '2025-03-01'
-    }
   ]);
 
   statusFilter = '';
@@ -71,7 +61,28 @@ export class ProjectsListComponent implements AfterViewInit {
   @ViewChild(MatPaginator) paginator!: MatPaginator;
   @ViewChild(MatSort) sort!: MatSort;
 
-  constructor(private router: Router) {}
+ 
+  constructor(
+    private router: Router,
+    private http: HttpClient
+  ) {}
+
+  ngOnInit(): void {
+    this.loadProjects();
+  }
+
+  loadProjects(): void {
+    this.http.get<Project[]>(this.api).subscribe({
+      next: data => {
+        this.dataSource.data = data;
+      },
+      error: err => {
+        console.error('Erro ao carregar projetos:', err);
+      }
+    });
+  }
+
+
 
   ngAfterViewInit(): void {
     this.dataSource.paginator = this.paginator;

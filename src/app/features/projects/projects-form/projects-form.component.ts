@@ -11,6 +11,7 @@ import { MatSelectModule } from '@angular/material/select';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatIconModule } from '@angular/material/icon';
 import { MatNativeDateModule } from '@angular/material/core';
+import { HttpClient } from '@angular/common/http';
 
 @Component({
   selector: 'app-project-form',
@@ -35,6 +36,7 @@ export class ProjectFormComponent implements OnInit {
   private fb = inject(FormBuilder);
   private router = inject(Router);
   private route = inject(ActivatedRoute);
+   private http = inject(HttpClient);
 
   projectId?: number;
 
@@ -67,25 +69,49 @@ export class ProjectFormComponent implements OnInit {
     }
   }
 
-  save(): void {
-    if (this.form.invalid) {
-      this.form.markAllAsTouched();
-      return;
-    }
+ save(): void {
 
-    const payload = this.form.value;
-
-    if (this.projectId) {
-      console.log('Atualizando projeto:', payload);
-    } else {
-      console.log('Criando projeto:', payload);
-    }
-
-    // futura integração REST
-
-    this.router.navigate(['/projects']);
+  if (this.form.invalid) {
+    this.form.markAllAsTouched();
+    return;
   }
 
+  const payload = this.form.value;
+
+  if (this.projectId) {
+
+    // UPDATE
+    this.http.put(
+      `http://localhost:8080/api/projects/${this.projectId}`,
+      payload
+    ).subscribe({
+      next: () => {
+        console.log('Projeto atualizado com sucesso');
+        this.router.navigate(['/projects']);
+      },
+      error: err => {
+        console.error('Erro ao atualizar projeto:', err);
+      }
+    });
+
+  } else {
+
+    // CREATE
+    this.http.post(
+      'http://localhost:8080/api/projects',
+      payload
+    ).subscribe({
+      next: () => {
+        console.log('Projeto criado com sucesso');
+        this.router.navigate(['/projects']);
+      },
+      error: err => {
+        console.error('Erro ao criar projeto:', err);
+      }
+    });
+
+  }
+}
   cancel(): void {
     this.router.navigate(['/projects']);
   }

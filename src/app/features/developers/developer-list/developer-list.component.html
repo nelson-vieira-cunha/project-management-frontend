@@ -47,7 +47,7 @@
       <!-- Nome -->
       <ng-container matColumnDef="nome">
         <th mat-header-cell *matHeaderCellDef mat-sort-header>Nome</th>
-        <td mat-cell *matCellDef="let d">{{ d.nome }}</td>
+        <td mat-cell *matCellDef="let d">{{ d.name }}</td>
       </ng-container>
 
       <!-- Email -->
@@ -60,7 +60,7 @@
       <ng-container matColumnDef="senioridade">
         <th mat-header-cell *matHeaderCellDef>Senioridade</th>
         <td mat-cell *matCellDef="let d">
-          <mat-chip>{{ d.senioridade }}</mat-chip>
+          <mat-chip>{{ d.seniority }}</mat-chip>
         </td>
       </ng-container>
 

@@ -1,15 +1,23 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { Developer } from '../model/developer.model';
 
+
+
+export interface Developer {
+  id?: number;
+  name: string;
+  email: string;
+  seniority: string;
+  hireDate: string; // ISO string
+}
 
 @Injectable({
   providedIn: 'root'
 })
 export class DevelopersService {
 
-  private readonly API = 'http://localhost:8080/api/developers';
+  private API = 'http://localhost:8080/api/developers';
 
   constructor(private http: HttpClient) {}
 
